@@ -1,0 +1,581 @@
+{
+  "activationEvents": [
+    "onLanguage:mib",
+    "onView:snmpExplorer.mibBrowser",
+    "onView:snmpExplorer.agents",
+    "onView:snmpExplorer.traps",
+    "onView:snmpExplorer.history",
+    "workspaceContains:**/*.mib"
+  ],
+  "categories": [
+    "Other",
+    "Programming Languages",
+    "Snippets"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.refreshMib",
+        "icon": "$(refresh)",
+        "title": "Refresh MIB Browser"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.loadMibFile",
+        "icon": "$(file-add)",
+        "title": "Load MIB File(s)…"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.loadMibFolder",
+        "icon": "$(folder-opened)",
+        "title": "Load MIBs from Folder…"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.loadWorkspaceMibs",
+        "title": "Load Workspace MIBs"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.searchMib",
+        "icon": "$(search)",
+        "title": "Search MIB Objects…"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.filterMib",
+        "icon": "$(filter)",
+        "title": "Filter MIB Tree…"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.clearMibFilter",
+        "icon": "$(clear-all)",
+        "title": "Clear MIB Filter"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.showObjectDetails",
+        "title": "Show Object Details"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.copyOid",
+        "title": "Copy OID"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.copyName",
+        "title": "Copy Name"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.addAgent",
+        "icon": "$(add)",
+        "title": "Add Agent…"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.editAgent",
+        "icon": "$(edit)",
+        "title": "Edit Agent…"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.deleteAgent",
+        "icon": "$(trash)",
+        "title": "Delete Agent"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.selectAgent",
+        "title": "Select as Active Agent"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.testAgent",
+        "icon": "$(plug)",
+        "title": "Test Connection"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.get",
+        "title": "GET…"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.getNext",
+        "title": "GETNEXT…"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.getBulk",
+        "title": "GETBULK…"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.walk",
+        "title": "WALK…"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.set",
+        "title": "SET…"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.tableView",
+        "title": "Open Table View…"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.addToWatch",
+        "title": "Watch (Live Polling)…"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.openWatch",
+        "icon": "$(pulse)",
+        "title": "Open Watch List"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.startTraps",
+        "icon": "$(play)",
+        "title": "Start Trap Listener…"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.stopTraps",
+        "icon": "$(debug-stop)",
+        "title": "Stop Trap Listener"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.clearTraps",
+        "icon": "$(clear-all)",
+        "title": "Clear Traps"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.showTrapDetails",
+        "title": "Show Trap Details"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.startSimulator",
+        "icon": "$(debug-start)",
+        "title": "Start Agent Simulator…"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.stopSimulator",
+        "title": "Stop Agent Simulator"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.openSimulator",
+        "title": "Open Agent Simulator"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.showHistoryEntry",
+        "title": "Show Result"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.replayHistory",
+        "icon": "$(redo)",
+        "title": "Replay Request"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.diffHistory",
+        "icon": "$(diff)",
+        "title": "Diff Two Snapshots…"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.clearHistory",
+        "icon": "$(trash)",
+        "title": "Clear History"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.generateGo",
+        "title": "Generate Go Code from MIB…"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.pingHelper",
+        "title": "Check Helper Status"
+      },
+      {
+        "category": "SNMP",
+        "command": "snmpExplorer.restartHelper",
+        "title": "Restart Helper"
+      }
+    ],
+    "configuration": {
+      "properties": {
+        "snmpExplorer.autoLoadWorkspaceMibs": {
+          "default": true,
+          "description": "Automatically load **/*.mib from the workspace on activation.",
+          "type": "boolean"
+        },
+        "snmpExplorer.defaultPort": {
+          "default": 161,
+          "description": "Default agent port for new profiles.",
+          "maximum": 65535,
+          "minimum": 1,
+          "type": "number"
+        },
+        "snmpExplorer.defaultRetries": {
+          "default": 1,
+          "description": "Default retry count for new profiles.",
+          "maximum": 10,
+          "minimum": 0,
+          "type": "number"
+        },
+        "snmpExplorer.defaultTimeoutMs": {
+          "default": 3000,
+          "description": "Default request timeout in milliseconds for new profiles.",
+          "minimum": 100,
+          "type": "number"
+        },
+        "snmpExplorer.helperPath": {
+          "default": "",
+          "description": "Path to the snmp-helper binary. Empty uses the bundled bin/<platform>-<arch>/snmp-helper.",
+          "type": "string"
+        },
+        "snmpExplorer.simulatorCommunity": {
+          "default": "public",
+          "description": "Default community string the simulator answers to.",
+          "type": "string"
+        },
+        "snmpExplorer.simulatorPort": {
+          "default": 1161,
+          "description": "Default UDP port for the agent simulator.",
+          "maximum": 65535,
+          "minimum": 1,
+          "type": "number"
+        },
+        "snmpExplorer.trapNetwork": {
+          "default": "udp",
+          "description": "Trap listener transport.",
+          "enum": [
+            "udp",
+            "tcp"
+          ],
+          "type": "string"
+        },
+        "snmpExplorer.trapNotify": {
+          "default": true,
+          "description": "Show a notification when a trap arrives.",
+          "type": "boolean"
+        },
+        "snmpExplorer.trapPort": {
+          "default": 1162,
+          "description": "Default trap listener port (162 is standard but often privileged).",
+          "maximum": 65535,
+          "minimum": 1,
+          "type": "number"
+        },
+        "snmpExplorer.walkMaxVarbinds": {
+          "default": 10000,
+          "description": "Maximum varbinds collected by a single WALK / table view before truncating.",
+          "minimum": 10,
+          "type": "number"
+        },
+        "snmpExplorer.watchDefaultIntervalSeconds": {
+          "default": 5,
+          "description": "Default polling interval for new watch items.",
+          "minimum": 1,
+          "type": "number"
+        }
+      },
+      "title": "SNMP Explorer"
+    },
+    "grammars": [
+      {
+        "language": "mib",
+        "path": "./syntaxes/mib.tmLanguage.json",
+        "scopeName": "source.mib"
+      }
+    ],
+    "languages": [
+      {
+        "aliases": [
+          "SNMP MIB",
+          "MIB",
+          "ASN.1 MIB"
+        ],
+        "configuration": "./language-configuration.json",
+        "extensions": [
+          ".mib",
+          ".my"
+        ],
+        "id": "mib"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "snmpExplorer.generateGo",
+          "group": "navigation",
+          "when": "resourceLangId == mib"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "snmpExplorer.generateGo",
+          "group": "snmp@1",
+          "when": "resourceExtname == .mib || resourceExtname == .my"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "snmpExplorer.get",
+          "group": "1_query@1",
+          "when": "view == snmpExplorer.mibBrowser && viewItem =~ /mib(Scalar|Object|Table)/"
+        },
+        {
+          "command": "snmpExplorer.getNext",
+          "group": "1_query@2",
+          "when": "view == snmpExplorer.mibBrowser && viewItem =~ /mib(Scalar|Object|Table)/"
+        },
+        {
+          "command": "snmpExplorer.walk",
+          "group": "1_query@3",
+          "when": "view == snmpExplorer.mibBrowser && viewItem =~ /mib(Scalar|Object|Table)/"
+        },
+        {
+          "command": "snmpExplorer.tableView",
+          "group": "1_query@4",
+          "when": "view == snmpExplorer.mibBrowser && viewItem == mibTable"
+        },
+        {
+          "command": "snmpExplorer.set",
+          "group": "1_query@5",
+          "when": "view == snmpExplorer.mibBrowser && viewItem == mibScalar"
+        },
+        {
+          "command": "snmpExplorer.addToWatch",
+          "group": "2_watch@1",
+          "when": "view == snmpExplorer.mibBrowser && viewItem == mibScalar"
+        },
+        {
+          "command": "snmpExplorer.showObjectDetails",
+          "group": "3_info@1",
+          "when": "view == snmpExplorer.mibBrowser"
+        },
+        {
+          "command": "snmpExplorer.copyOid",
+          "group": "3_info@2",
+          "when": "view == snmpExplorer.mibBrowser"
+        },
+        {
+          "command": "snmpExplorer.copyName",
+          "group": "3_info@3",
+          "when": "view == snmpExplorer.mibBrowser"
+        },
+        {
+          "command": "snmpExplorer.testAgent",
+          "group": "1_agent@1",
+          "when": "view == snmpExplorer.agents && viewItem == agent"
+        },
+        {
+          "command": "snmpExplorer.selectAgent",
+          "group": "1_agent@2",
+          "when": "view == snmpExplorer.agents && viewItem == agent"
+        },
+        {
+          "command": "snmpExplorer.editAgent",
+          "group": "2_manage@1",
+          "when": "view == snmpExplorer.agents && viewItem == agent"
+        },
+        {
+          "command": "snmpExplorer.deleteAgent",
+          "group": "2_manage@2",
+          "when": "view == snmpExplorer.agents && viewItem == agent"
+        },
+        {
+          "command": "snmpExplorer.showTrapDetails",
+          "group": "1_trap@1",
+          "when": "view == snmpExplorer.traps && viewItem == trap"
+        },
+        {
+          "command": "snmpExplorer.replayHistory",
+          "group": "1_history@1",
+          "when": "view == snmpExplorer.history && viewItem == historyEntry"
+        },
+        {
+          "command": "snmpExplorer.showHistoryEntry",
+          "group": "1_history@2",
+          "when": "view == snmpExplorer.history && viewItem == historyEntry"
+        },
+        {
+          "command": "snmpExplorer.diffHistory",
+          "group": "1_history@3",
+          "when": "view == snmpExplorer.history && viewItem == historyEntry"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "snmpExplorer.searchMib",
+          "group": "navigation@1",
+          "when": "view == snmpExplorer.mibBrowser"
+        },
+        {
+          "command": "snmpExplorer.filterMib",
+          "group": "navigation@2",
+          "when": "view == snmpExplorer.mibBrowser"
+        },
+        {
+          "command": "snmpExplorer.loadMibFile",
+          "group": "navigation@3",
+          "when": "view == snmpExplorer.mibBrowser"
+        },
+        {
+          "command": "snmpExplorer.refreshMib",
+          "group": "navigation@4",
+          "when": "view == snmpExplorer.mibBrowser"
+        },
+        {
+          "command": "snmpExplorer.addAgent",
+          "group": "navigation@1",
+          "when": "view == snmpExplorer.agents"
+        },
+        {
+          "command": "snmpExplorer.openWatch",
+          "group": "navigation@2",
+          "when": "view == snmpExplorer.agents"
+        },
+        {
+          "command": "snmpExplorer.startTraps",
+          "group": "navigation@1",
+          "when": "view == snmpExplorer.traps"
+        },
+        {
+          "command": "snmpExplorer.stopTraps",
+          "group": "navigation@2",
+          "when": "view == snmpExplorer.traps"
+        },
+        {
+          "command": "snmpExplorer.clearTraps",
+          "group": "navigation@3",
+          "when": "view == snmpExplorer.traps"
+        },
+        {
+          "command": "snmpExplorer.diffHistory",
+          "group": "navigation@1",
+          "when": "view == snmpExplorer.history"
+        },
+        {
+          "command": "snmpExplorer.clearHistory",
+          "group": "navigation@2",
+          "when": "view == snmpExplorer.history"
+        }
+      ]
+    },
+    "snippets": [
+      {
+        "language": "mib",
+        "path": "./snippets/mib.json"
+      }
+    ],
+    "views": {
+      "snmpExplorer": [
+        {
+          "contextualTitle": "SNMP MIB Browser",
+          "icon": "media/icon.svg",
+          "id": "snmpExplorer.mibBrowser",
+          "name": "MIB Browser"
+        },
+        {
+          "contextualTitle": "SNMP Agents",
+          "icon": "media/icon.svg",
+          "id": "snmpExplorer.agents",
+          "name": "Agents"
+        },
+        {
+          "contextualTitle": "SNMP Traps",
+          "icon": "media/icon.svg",
+          "id": "snmpExplorer.traps",
+          "name": "Traps"
+        },
+        {
+          "contextualTitle": "SNMP History",
+          "icon": "media/icon.svg",
+          "id": "snmpExplorer.history",
+          "name": "History"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "icon": "media/icon.svg",
+          "id": "snmpExplorer",
+          "title": "SNMP Explorer"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "contents": "No SNMP agent profiles yet.\n[Add Agent](command:snmpExplorer.addAgent)\nProfiles store hosts and versions; communities and passphrases go to VS Code SecretStorage.",
+        "view": "snmpExplorer.agents"
+      },
+      {
+        "contents": "No traps received yet.\n[Start Trap Listener](command:snmpExplorer.startTraps)",
+        "view": "snmpExplorer.traps"
+      },
+      {
+        "contents": "Requests you run will appear here with replay and snapshot diff.\n[Run a GET](command:snmpExplorer.get)",
+        "view": "snmpExplorer.history"
+      }
+    ]
+  },
+  "description": "Browse MIBs, query SNMP v1/v2c/v3 agents (GET/WALK/SET), receive traps, watch live values with sparklines, view tables as grids, simulate agents, and generate Go code from MIBs.",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.6.0"
+  },
+  "displayName": "SNMP Explorer — MIB Browser & Manager",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "icon": "images/icon.png",
+  "keywords": [
+    "snmp",
+    "mib",
+    "asn1",
+    "network",
+    "manager",
+    "agent",
+    "trap",
+    "oid",
+    "monitoring"
+  ],
+  "license": "MIT",
+  "main": "./out/extension.js",
+  "name": "snmp-explorer",
+  "publisher": "wasim-nihal",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wasim-nihal/snmp-explorer"
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "icon": "node scripts/generate-icon.js",
+    "package": "vsce package",
+    "test": "npm run compile && node --test \"out/test/*.test.js\"",
+    "vscode:prepublish": "npm run compile",
+    "watch": "tsc -watch -p ."
+  },
+  "version": "0.1.0"
+}

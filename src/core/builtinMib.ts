@@ -1,0 +1,162 @@
+/**
+ * Minimal built-in OID definitions, written from the well-known public
+ * OID assignments (system / interfaces / ip / tcp / udp / host groups).
+ * These are original one-line summaries, not copied MIB text, so no
+ * third-party MIB licensing is involved. Load full MIB files for detail.
+ */
+import { MibObject, MibKind } from './types';
+import { parentOid } from './oid';
+
+type Row = [name: string, oid: string, kind: MibKind, syntax?: string, access?: string, desc?: string];
+
+const ROWS: Row[] = [
+  ['iso', '1', 'node'],
+  ['org', '1.3', 'node'],
+  ['dod', '1.3.6', 'node'],
+  ['internet', '1.3.6.1', 'node'],
+  ['mgmt', '1.3.6.1.2', 'node'],
+  ['mib-2', '1.3.6.1.2.1', 'node', undefined, undefined, 'Management Information Base (MIB-II)'],
+  ['enterprises', '1.3.6.1.4.1', 'node', undefined, undefined, 'Private enterprises'],
+  // system group (1.3.6.1.2.1.1)
+  ['system', '1.3.6.1.2.1.1', 'node'],
+  ['sysDescr', '1.3.6.1.2.1.1.1', 'scalar', 'DisplayString', 'read-only', 'Full description of the entity (hardware, OS, software).'],
+  ['sysObjectID', '1.3.6.1.2.1.1.2', 'scalar', 'OBJECT IDENTIFIER', 'read-only', 'Vendor authoritative identification of the network management subsystem.'],
+  ['sysUpTime', '1.3.6.1.2.1.1.3', 'scalar', 'TimeTicks', 'read-only', 'Time since the network management portion of the system was last re-initialized.'],
+  ['sysContact', '1.3.6.1.2.1.1.4', 'scalar', 'DisplayString', 'read-write', 'Contact person for this managed node.'],
+  ['sysName', '1.3.6.1.2.1.1.5', 'scalar', 'DisplayString', 'read-write', 'Administratively-assigned name for this managed node (FQDN).'],
+  ['sysLocation', '1.3.6.1.2.1.1.6', 'scalar', 'DisplayString', 'read-write', 'Physical location of this node.'],
+  ['sysServices', '1.3.6.1.2.1.1.7', 'scalar', 'INTEGER', 'read-only', 'Set of services this entity offers (OSI layer bitmask).'],
+  ['sysORLastChange', '1.3.6.1.2.1.1.8', 'scalar', 'TimeTicks', 'read-only', 'sysUpTime at the last change to sysORTable.'],
+  ['sysORTable', '1.3.6.1.2.1.1.9', 'table'],
+  ['sysOREntry', '1.3.6.1.2.1.1.9.1', 'entry'],
+  ['sysORIndex', '1.3.6.1.2.1.1.9.1.1', 'column', 'INTEGER', 'read-only'],
+  ['sysORID', '1.3.6.1.2.1.1.9.1.2', 'column', 'OBJECT IDENTIFIER', 'read-only'],
+  ['sysORDescr', '1.3.6.1.2.1.1.9.1.3', 'column', 'DisplayString', 'read-only'],
+  ['sysORUpTime', '1.3.6.1.2.1.1.9.1.4', 'column', 'TimeTicks', 'read-only'],
+  // interfaces (1.3.6.1.2.1.2)
+  ['interfaces', '1.3.6.1.2.1.2', 'node'],
+  ['ifNumber', '1.3.6.1.2.1.2.1', 'scalar', 'INTEGER', 'read-only', 'Number of network interfaces present.'],
+  ['ifTable', '1.3.6.1.2.1.2.2', 'table', undefined, undefined, 'List of interface entries.'],
+  ['ifEntry', '1.3.6.1.2.1.2.2.1', 'entry'],
+  ['ifIndex', '1.3.6.1.2.1.2.2.1.1', 'column', 'INTEGER', 'read-only', 'Unique interface index.'],
+  ['ifDescr', '1.3.6.1.2.1.2.2.1.2', 'column', 'DisplayString', 'read-only', 'Interface description.'],
+  ['ifType', '1.3.6.1.2.1.2.2.1.3', 'column', 'INTEGER', 'read-only', 'Interface type (ethernetCsmacd=6, softwareLoopback=24, ...).'],
+  ['ifMtu', '1.3.6.1.2.1.2.2.1.4', 'column', 'INTEGER', 'read-only'],
+  ['ifSpeed', '1.3.6.1.2.1.2.2.1.5', 'column', 'Gauge32', 'read-only', 'Interface bandwidth estimate, bits per second.'],
+  ['ifPhysAddress', '1.3.6.1.2.1.2.2.1.6', 'column', 'OCTET STRING', 'read-only'],
+  ['ifAdminStatus', '1.3.6.1.2.1.2.2.1.7', 'column', 'INTEGER', 'read-write', 'Desired interface state.'],
+  ['ifOperStatus', '1.3.6.1.2.1.2.2.1.8', 'column', 'INTEGER', 'read-only', 'Current operational state of the interface.'],
+  ['ifLastChange', '1.3.6.1.2.1.2.2.1.9', 'column', 'TimeTicks', 'read-only'],
+  ['ifInOctets', '1.3.6.1.2.1.2.2.1.10', 'column', 'Counter32', 'read-only', 'Total octets received on the interface.'],
+  ['ifInUcastPkts', '1.3.6.1.2.1.2.2.1.11', 'column', 'Counter32', 'read-only'],
+  ['ifInErrors', '1.3.6.1.2.1.2.2.1.14', 'column', 'Counter32', 'read-only'],
+  ['ifOutOctets', '1.3.6.1.2.1.2.2.1.16', 'column', 'Counter32', 'read-only', 'Total octets transmitted out of the interface.'],
+  ['ifOutUcastPkts', '1.3.6.1.2.1.2.2.1.17', 'column', 'Counter32', 'read-only'],
+  ['ifOutErrors', '1.3.6.1.2.1.2.2.1.20', 'column', 'Counter32', 'read-only'],
+  // at / ip
+  ['at', '1.3.6.1.2.1.3', 'node'],
+  ['ip', '1.3.6.1.2.1.4', 'node'],
+  ['ipForwarding', '1.3.6.1.2.1.4.1', 'scalar', 'INTEGER', 'read-write', 'Whether this entity forwards IP datagrams.'],
+  ['ipDefaultTTL', '1.3.6.1.2.1.4.2', 'scalar', 'INTEGER', 'read-write'],
+  ['ipInReceives', '1.3.6.1.2.1.4.3', 'scalar', 'Counter32', 'read-only'],
+  ['ipInDelivers', '1.3.6.1.2.1.4.9', 'scalar', 'Counter32', 'read-only'],
+  ['ipOutRequests', '1.3.6.1.2.1.4.10', 'scalar', 'Counter32', 'read-only'],
+  ['ipAddrTable', '1.3.6.1.2.1.4.20', 'table'],
+  ['ipAddrEntry', '1.3.6.1.2.1.4.20.1', 'entry'],
+  ['ipAdEntAddr', '1.3.6.1.2.1.4.20.1.1', 'column', 'IpAddress', 'read-only'],
+  ['ipAdEntIfIndex', '1.3.6.1.2.1.4.20.1.2', 'column', 'INTEGER', 'read-only'],
+  ['ipAdEntNetMask', '1.3.6.1.2.1.4.20.1.3', 'column', 'IpAddress', 'read-only'],
+  ['ipRouteTable', '1.3.6.1.2.1.4.21', 'table'],
+  ['ipRouteEntry', '1.3.6.1.2.1.4.21.1', 'entry'],
+  ['ipRouteDest', '1.3.6.1.2.1.4.21.1.1', 'column', 'IpAddress', 'read-write'],
+  ['ipRouteNextHop', '1.3.6.1.2.1.4.21.1.7', 'column', 'IpAddress', 'read-write'],
+  // icmp / tcp / udp / transmission / snmp
+  ['icmp', '1.3.6.1.2.1.5', 'node'],
+  ['icmpInMsgs', '1.3.6.1.2.1.5.1', 'scalar', 'Counter32', 'read-only'],
+  ['icmpOutMsgs', '1.3.6.1.2.1.5.14', 'scalar', 'Counter32', 'read-only'],
+  ['tcp', '1.3.6.1.2.1.6', 'node'],
+  ['tcpRtoAlgorithm', '1.3.6.1.2.1.6.1', 'scalar', 'INTEGER', 'read-only'],
+  ['tcpCurrEstab', '1.3.6.1.2.1.6.9', 'scalar', 'Gauge32', 'read-only', 'TCP connections in ESTABLISHED or CLOSE-WAIT state.'],
+  ['tcpInSegs', '1.3.6.1.2.1.6.10', 'scalar', 'Counter32', 'read-only'],
+  ['tcpOutSegs', '1.3.6.1.2.1.6.11', 'scalar', 'Counter32', 'read-only'],
+  ['tcpConnTable', '1.3.6.1.2.1.6.13', 'table'],
+  ['tcpConnEntry', '1.3.6.1.2.1.6.13.1', 'entry'],
+  ['tcpConnState', '1.3.6.1.2.1.6.13.1.1', 'column', 'INTEGER', 'read-write'],
+  ['tcpConnLocalAddress', '1.3.6.1.2.1.6.13.1.2', 'column', 'IpAddress', 'read-only'],
+  ['tcpConnLocalPort', '1.3.6.1.2.1.6.13.1.3', 'column', 'INTEGER', 'read-only'],
+  ['tcpConnRemAddress', '1.3.6.1.2.1.6.13.1.4', 'column', 'IpAddress', 'read-only'],
+  ['tcpConnRemPort', '1.3.6.1.2.1.6.13.1.5', 'column', 'INTEGER', 'read-only'],
+  ['udp', '1.3.6.1.2.1.7', 'node'],
+  ['udpInDatagrams', '1.3.6.1.2.1.7.1', 'scalar', 'Counter32', 'read-only'],
+  ['udpOutDatagrams', '1.3.6.1.2.1.7.4', 'scalar', 'Counter32', 'read-only'],
+  ['udpTable', '1.3.6.1.2.1.7.5', 'table'],
+  ['udpEntry', '1.3.6.1.2.1.7.5.1', 'entry'],
+  ['udpLocalAddress', '1.3.6.1.2.1.7.5.1.1', 'column', 'IpAddress', 'read-only'],
+  ['udpLocalPort', '1.3.6.1.2.1.7.5.1.2', 'column', 'INTEGER', 'read-only'],
+  ['transmission', '1.3.6.1.2.1.10', 'node'],
+  ['snmp', '1.3.6.1.2.1.11', 'node'],
+  ['snmpInPkts', '1.3.6.1.2.1.11.1', 'scalar', 'Counter32', 'read-only'],
+  ['snmpOutPkts', '1.3.6.1.2.1.11.2', 'scalar', 'Counter32', 'read-only'],
+  ['snmpEnableAuthenTraps', '1.3.6.1.2.1.11.30', 'scalar', 'INTEGER', 'read-write'],
+  // ifMIB extensions
+  ['ifMIB', '1.3.6.1.2.1.31', 'node'],
+  ['ifXTable', '1.3.6.1.2.1.31.1.1', 'table'],
+  ['ifXEntry', '1.3.6.1.2.1.31.1.1.1', 'entry'],
+  ['ifName', '1.3.6.1.2.1.31.1.1.1.1', 'column', 'DisplayString', 'read-only'],
+  ['ifHCInOctets', '1.3.6.1.2.1.31.1.1.1.6', 'column', 'Counter64', 'read-only'],
+  ['ifHCOutOctets', '1.3.6.1.2.1.31.1.1.1.10', 'column', 'Counter64', 'read-only'],
+  ['ifHighSpeed', '1.3.6.1.2.1.31.1.1.1.15', 'column', 'Gauge32', 'read-only'],
+  ['ifAlias', '1.3.6.1.2.1.31.1.1.1.18', 'column', 'DisplayString', 'read-write'],
+  // host resources
+  ['host', '1.3.6.1.2.1.25', 'node'],
+  ['hrSystem', '1.3.6.1.2.1.25.1', 'node'],
+  ['hrSystemUptime', '1.3.6.1.2.1.25.1.1', 'scalar', 'TimeTicks', 'read-only'],
+  ['hrSystemNumUsers', '1.3.6.1.2.1.25.1.5', 'scalar', 'Gauge32', 'read-only'],
+  ['hrSystemProcesses', '1.3.6.1.2.1.25.1.6', 'scalar', 'Gauge32', 'read-only'],
+  ['hrMemorySize', '1.3.6.1.2.1.25.2.2', 'scalar', 'INTEGER', 'read-only', 'Physical read-write main memory, in KBytes.'],
+  // snmpv2 notifications / trap OIDs
+  ['snmpTraps', '1.3.6.1.6.3.1.1.5', 'node'],
+  ['coldStart', '1.3.6.1.6.3.1.1.5.1', 'notification', undefined, undefined, 'Agent reinitializing; configuration may have changed.'],
+  ['warmStart', '1.3.6.1.6.3.1.1.5.2', 'notification'],
+  ['linkDown', '1.3.6.1.6.3.1.1.5.3', 'notification', undefined, undefined, 'Interface transitioned to down state.'],
+  ['linkUp', '1.3.6.1.6.3.1.1.5.4', 'notification', undefined, undefined, 'Interface transitioned to up state.'],
+  ['authenticationFailure', '1.3.6.1.6.3.1.1.5.5', 'notification'],
+  ['egpNeighborLoss', '1.3.6.1.6.3.1.1.5.6', 'notification'],
+  ['sysUpTimeInstance', '1.3.6.1.2.1.1.3.0', 'scalar', 'TimeTicks', 'read-only'],
+  ['snmpTrapOID', '1.3.6.1.6.3.1.1.4.1', 'column', 'OBJECT IDENTIFIER', 'accessible-for-notify'],
+  ['snmpTrapEnterprise', '1.3.6.1.6.3.1.1.4.3', 'column', 'OBJECT IDENTIFIER', 'accessible-for-notify'],
+];
+
+const ENUMS: Record<string, Array<[string, number]>> = {
+  ifAdminStatus: [['up', 1], ['down', 2], ['testing', 3]],
+  ifOperStatus: [['up', 1], ['down', 2], ['testing', 3], ['unknown', 4], ['dormant', 5], ['notPresent', 6], ['lowerLayerDown', 7]],
+  ipForwarding: [['forwarding', 1], ['notForwarding', 2]],
+  snmpEnableAuthenTraps: [['enabled', 1], ['disabled', 2]],
+  tcpConnState: [['closed', 1], ['listen', 2], ['synSent', 3], ['synReceived', 4], ['established', 5], ['finWait1', 6], ['finWait2', 7], ['closeWait', 8], ['lastAck', 9], ['closing', 10], ['timeWait', 11], ['deleteTCB', 12]],
+};
+
+const INDEXES: Record<string, string[]> = {
+  sysOREntry: ['sysORIndex'],
+  ifEntry: ['ifIndex'],
+  ipAddrEntry: ['ipAdEntAddr'],
+  ipRouteEntry: ['ipRouteDest'],
+  tcpConnEntry: ['tcpConnLocalAddress', 'tcpConnLocalPort', 'tcpConnRemAddress', 'tcpConnRemPort'],
+  udpEntry: ['udpLocalAddress', 'udpLocalPort'],
+  ifXEntry: ['ifIndex'],
+};
+
+export function builtinObjects(): MibObject[] {
+  return ROWS.map(([name, oid, kind, syntax, access, description]) => ({
+    name,
+    oid,
+    kind,
+    syntax,
+    access,
+    description,
+    status: 'current',
+    parentOid: parentOid(oid),
+    module: 'built-in',
+    enums: ENUMS[name]?.map(([n, value]) => ({ name: n, value })),
+    index: INDEXES[name],
+  }));
+}
